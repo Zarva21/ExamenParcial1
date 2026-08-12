@@ -30,8 +30,9 @@ if (dbConfig.ssl) {
   };
 }
 
-// Creamos la instancia de Sequelize con los parámetros de conexión ya armados
-const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, sequelizeOptions);
+const sequelize = dbConfig.URL
+  ? new Sequelize(dbConfig.URL, sequelizeOptions)
+  : new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, sequelizeOptions);
 
 // Objeto db que exportaremos para acceder a Sequelize y los modelos desde el resto del proyecto
 const db = {};
